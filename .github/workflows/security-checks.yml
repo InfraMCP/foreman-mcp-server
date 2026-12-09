@@ -1,0 +1,38 @@
+name: Security Checks
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  # Job names must match the required status checks on main.
+  security:
+    name: security
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Static analysis (bandit, medium+ severity fails)
+      run: |
+        python -m pip install bandit
+        bandit -r src -ll
+
+  dependency-check:
+    name: dependency-check
+    runs-on: ubuntu-24.04
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+    - name: Audit pinned dependencies (pip-audit)
+      run: |
+        python -m pip install pip-audit
+        pip-audit -r requirements.txt
