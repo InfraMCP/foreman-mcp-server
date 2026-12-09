@@ -33,7 +33,7 @@ Documentation = "https://github.com/InfraMCP/foreman-mcp-server#readme"
 
 [project.optional-dependencies]
 dev = [
-    "pytest==8.3.3",
+    "pytest==9.2.0",
     "pytest-asyncio==0.24.0",
     "black==24.8.0",
     "isort==5.13.2",
